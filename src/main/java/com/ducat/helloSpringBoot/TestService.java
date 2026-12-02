@@ -2,17 +2,28 @@ package com.ducat.helloSpringBoot;
 
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @Service
 public class TestService {
+    private List<Map<String,Object>> temporaryList;
+    public TestService(){
+        temporaryList = new ArrayList<>();
+    }
+
     public boolean logicTest(Map<String,Object> map){
         int age=(int)map.get("age");
 
         if(age>18){
+            temporaryList.add(map);
             return true;
         }else{
             return false;
         }
+    }
+    public List<Map<String,Object>> readAll(){
+        return temporaryList;
     }
 }

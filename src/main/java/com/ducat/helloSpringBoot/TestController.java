@@ -1,10 +1,12 @@
 package com.ducat.helloSpringBoot;
 
+import lombok.Getter;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -26,5 +28,11 @@ public class TestController {
         boolean dataValid=testService.logicTest(map);
 
         return "Data received data valid"+dataValid;
+    }
+
+    @GetMapping("/all")
+    public List<Map<String,Object>> getAll(){
+       List<Map<String,Object>> temporaryList= testService.readAll();
+       return temporaryList;
     }
 }
