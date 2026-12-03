@@ -34,12 +34,21 @@ public class TestController {
     }
     @DeleteMapping("/delete")
     public String deleteEndpoint(@RequestBody Map<String,Object> map){
-        System.out.println("Data received -->"+map);
+
         boolean isDeleted=testService.removeById((Integer)map.get("id") );
         if(isDeleted){
             return "Deleted Successfully";
         }else{
             return "Delete Failed";
         }
+    }
+
+    @PutMapping("/update")
+    public String updateEndpoint(@RequestBody Map<String,Object> map){
+        Integer id=(Integer)map.get("id");
+        String name=map.get("username").toString();
+
+        Map<String,Object> responseMap=testService.updateData(id,name);
+        return responseMap.toString();
     }
 }
