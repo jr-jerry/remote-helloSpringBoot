@@ -1,10 +1,7 @@
 package com.ducat.helloSpringBoot;
 
 import lombok.Getter;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -34,5 +31,15 @@ public class TestController {
     public List<Map<String,Object>> getAll(){
        List<Map<String,Object>> temporaryList= testService.readAll();
        return temporaryList;
+    }
+    @DeleteMapping("/delete")
+    public String deleteEndpoint(@RequestBody Map<String,Object> map){
+        System.out.println("Data received -->"+map);
+        boolean isDeleted=testService.removeById((Integer)map.get("id") );
+        if(isDeleted){
+            return "Deleted Successfully";
+        }else{
+            return "Delete Failed";
+        }
     }
 }

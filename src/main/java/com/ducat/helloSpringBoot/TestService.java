@@ -12,6 +12,15 @@ public class TestService {
     public TestService(){
         temporaryList = new ArrayList<>();
     }
+    public boolean removeById(Integer id){
+        for(Map<String,Object> map:temporaryList){
+            if(map.get("id").equals(id)){
+                temporaryList.remove(map);
+                return true;
+            }
+        }
+        return false;
+    }
 
     public boolean logicTest(Map<String,Object> map){
         int age=(int)map.get("age");
