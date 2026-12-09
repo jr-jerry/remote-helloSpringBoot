@@ -35,7 +35,7 @@ public class TestController {
     @DeleteMapping("/delete")
     public String deleteEndpoint(@RequestBody Map<String,Object> map){
 
-        boolean isDeleted=testService.removeById((Integer)map.get("id") );
+        boolean isDeleted=testService.deletePersonById((Integer)map.get("id") );
         if(isDeleted){
             return "Deleted Successfully";
         }else{
