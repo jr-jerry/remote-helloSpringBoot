@@ -1,6 +1,7 @@
-package com.ducat.helloSpringBoot;
+package com.ducat.helloSpringBoot.Controller;
 
-import lombok.Getter;
+import com.ducat.helloSpringBoot.Service.TestService;
+import com.ducat.helloSpringBoot.Service.TestServiceImpl;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -8,10 +9,10 @@ import java.util.Map;
 
 @RestController
 public class TestController {
-    private final TestService testService;
+    private final TestService testServiceImpl;
 
-    public TestController(TestService testService) {
-        this.testService = testService;
+    public TestController(TestService testServiceImpl) {
+        this.testServiceImpl = testServiceImpl;
     }
     @GetMapping("/message")
     public String getEndpoint1(){
@@ -22,20 +23,20 @@ public class TestController {
     public String signUp(@RequestBody Map<String,Object> map){
 
         System.out.println("Data received -->"+map);
-        boolean dataValid=testService.logicTest(map);
+        boolean dataValid= testServiceImpl.logicTest(map);
 
         return "Data received data valid"+dataValid;
     }
 
     @GetMapping("/all")
     public List<Map<String,Object>> getAll(){
-       List<Map<String,Object>> temporaryList= testService.readAll();
+       List<Map<String,Object>> temporaryList= testServiceImpl.readAll();
        return temporaryList;
     }
     @DeleteMapping("/delete")
     public String deleteEndpoint(@RequestBody Map<String,Object> map){
 
-        boolean isDeleted=testService.deletePersonById((Integer)map.get("id") );
+        boolean isDeleted= testServiceImpl.deletePersonById((Integer)map.get("id") );
         if(isDeleted){
             return "Deleted Successfully";
         }else{
@@ -48,7 +49,7 @@ public class TestController {
         Integer id=(Integer)map.get("id");
         String name=map.get("username").toString();
 
-        Map<String,Object> responseMap=testService.updateData(id,name);
+        Map<String,Object> responseMap= testServiceImpl.updateData(id,name);
         return responseMap.toString();
     }
 }
