@@ -12,6 +12,7 @@ import java.util.Map;
 public class PersonController {
     @GetMapping("/user/{id}")
     public Map<String,String> getMapping(@PathVariable String id){
-        return Map.of("id",id);
+        throw new RuntimeException("Kuch exception aay hai person controller me");
+//        return Map.of("id",id);
     }
 }

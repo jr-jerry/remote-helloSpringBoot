@@ -1,5 +1,6 @@
 package com.ducat.helloSpringBoot.Controller;
 
+import com.ducat.helloSpringBoot.Exception.InvalidIdException;
 import com.ducat.helloSpringBoot.Service.TestService;
 import com.ducat.helloSpringBoot.Service.TestServiceImpl;
 import org.springframework.web.bind.annotation.*;
@@ -43,10 +44,7 @@ public class TestController {
             return "Delete Failed";
         }
     }
-    @ExceptionHandler(RuntimeException.class)
-    public String RuntimeExceptionHandler(RuntimeException e){
-        return e.getMessage();
-    }
+
     @PutMapping("/update")
     public String updateEndpoint(@RequestBody Map<String,Object> map){
         Integer id=(Integer)map.get("id");

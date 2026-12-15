@@ -1,5 +1,6 @@
 package com.ducat.helloSpringBoot.Service;
 
+import com.ducat.helloSpringBoot.Exception.InvalidIdException;
 import com.ducat.helloSpringBoot.Repo.TestRepo;
 import com.ducat.helloSpringBoot.Repo.TestRepoImpl;
 import org.springframework.stereotype.Service;
@@ -16,7 +17,7 @@ public class TestServiceImpl implements TestService {
 
     public boolean deletePersonById(Integer id) {
          if(id<0){
-             throw new RuntimeException("Id can't be less than 0");
+             throw new InvalidIdException("Id can't be less than 0");
          }
         return testRepoImpl.removeById(id);
     }
