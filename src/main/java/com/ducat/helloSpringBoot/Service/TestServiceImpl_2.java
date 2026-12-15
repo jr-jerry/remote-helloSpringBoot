@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Map;
 
-@Service
+
 public class TestServiceImpl_2 implements TestService{
     @Override
     public boolean deletePersonById(Integer id) {

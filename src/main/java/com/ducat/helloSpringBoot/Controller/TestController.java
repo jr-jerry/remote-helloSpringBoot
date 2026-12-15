@@ -43,7 +43,10 @@ public class TestController {
             return "Delete Failed";
         }
     }
-
+    @ExceptionHandler(RuntimeException.class)
+    public String RuntimeExceptionHandler(RuntimeException e){
+        return e.getMessage();
+    }
     @PutMapping("/update")
     public String updateEndpoint(@RequestBody Map<String,Object> map){
         Integer id=(Integer)map.get("id");
