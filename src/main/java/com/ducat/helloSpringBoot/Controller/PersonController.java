@@ -2,6 +2,8 @@ package com.ducat.helloSpringBoot.Controller;
 
 import com.ducat.helloSpringBoot.Model.Person;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -15,8 +17,16 @@ public class PersonController {
 //        return Map.of("id",id);
     }
     @PostMapping("/add")
-    public String add(@Valid  @RequestBody Person person){
+    public ResponseEntity<Map<String,String>> add(@Valid  @RequestBody Person person){
         System.out.println("Data received -->"+person);
-        return person.toString();
+
+        String key="Data";
+        String value=person.toString();
+
+        Map<String,String> responseBody=Map.of(key,value);
+        HttpStatus statusCode=HttpStatus.CREATED;
+
+        ResponseEntity<Map<String,String>> responseEntity=new ResponseEntity<>(responseBody,statusCode);
+        return responseEntity;
     }
 }

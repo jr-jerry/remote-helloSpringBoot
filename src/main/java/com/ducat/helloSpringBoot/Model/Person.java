@@ -1,6 +1,6 @@
 package com.ducat.helloSpringBoot.Model;
 
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.*;
 
 public class Person {
     @Override
@@ -10,7 +10,8 @@ public class Person {
                 ", name='" + name + '\'' +
                 '}';
     }
-
+    @Min(value = 0,message = "Your id should be above 0")
+    @Max(value = 100,message = "Your id not more then 100")
     private Integer id;
     public Person(){
 
@@ -35,6 +36,7 @@ public class Person {
     public void setId(Integer id) {
         this.id = id;
     }
-    @NotEmpty(message = "Name should have some value")
+    @NotBlank(message = "Name should have some value")
+    @Size(min = 4,max = 6,message = "Your name should be min 4 length and max 6")
     private String name;
 }
