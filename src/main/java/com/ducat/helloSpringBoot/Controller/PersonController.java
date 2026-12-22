@@ -23,9 +23,14 @@ public class PersonController {
     public Map<String,String> getMapping(@PathVariable String id){
         throw new RuntimeException("Kuch exception aay hai person controller me");
     }
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> deleteById(@PathVariable Integer id){
+        ResponseEntity<?> responseEntity=personService.deletePersonInService(id);
+        return responseEntity;
+    }
+
     @PostMapping("/add")
     public ResponseEntity<Map<String,Object>> add(@Valid  @RequestBody Person person){
-
         ResponseEntity<Map<String,Object>> responseEntity=personService.savePersonInService(person);
         return responseEntity;
     }

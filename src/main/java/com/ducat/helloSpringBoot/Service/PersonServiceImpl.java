@@ -18,6 +18,17 @@ public class PersonServiceImpl implements PersonService {
     public PersonServiceImpl(PersonRepo personRepo) {
         this.personRepo = personRepo;
     }
+
+    @Override
+    public ResponseEntity<Map<String, Object>> deletePersonInService(Integer personId) {
+        if(personRepo.deletePersonFromDb(personId)){
+            ResponseEntity<Map<String,Object>> responseEntity = new ResponseEntity<>(HttpStatus.NO_CONTENT);
+            return responseEntity;
+        }else{
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
     @Override
     public ResponseEntity<Map<String,Object>> savePersonInService(Person person) {
         Person savedPerson=personRepo.savePersonToDb(person);
