@@ -1,7 +1,9 @@
 package com.ducat.helloSpringBoot.Controller;
 
 import com.ducat.helloSpringBoot.Model.Person;
+import com.ducat.helloSpringBoot.Service.PersonService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,22 +13,20 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api")
 public class PersonController {
-    @GetMapping("/user/{id}")
+    private final PersonService personService;
+
+    public PersonController(PersonService personService) {
+        this.personService = personService;
+    }
+
+    @GetMapping("/exception")
     public Map<String,String> getMapping(@PathVariable String id){
         throw new RuntimeException("Kuch exception aay hai person controller me");
-//        return Map.of("id",id);
     }
     @PostMapping("/add")
-    public ResponseEntity<Map<String,String>> add(@Valid  @RequestBody Person person){
-        System.out.println("Data received -->"+person);
+    public ResponseEntity<Map<String,Object>> add(@Valid  @RequestBody Person person){
 
-        String key="Data";
-        String value=person.toString();
-
-        Map<String,String> responseBody=Map.of(key,value);
-        HttpStatus statusCode=HttpStatus.CREATED;
-
-        ResponseEntity<Map<String,String>> responseEntity=new ResponseEntity<>(responseBody,statusCode);
+        ResponseEntity<Map<String,Object>> responseEntity=personService.savePersonInService(person);
         return responseEntity;
     }
 }
