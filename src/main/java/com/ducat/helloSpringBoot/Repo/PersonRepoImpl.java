@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class PersonRepoImpl implements PersonRepo {
@@ -13,6 +14,16 @@ public class PersonRepoImpl implements PersonRepo {
 
     public PersonRepoImpl( ) {
         this.temporaryDb = new ArrayList<>();
+    }
+
+    @Override
+    public Optional<Person> getPersonFromDb(Integer personId) {
+        for (Person person : temporaryDb) {
+            if (person.getId().equals(personId)) {
+                return Optional.of(person);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override

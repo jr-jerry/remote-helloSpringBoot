@@ -4,6 +4,8 @@ import jakarta.validation.constraints.*;
 import lombok.*;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -18,4 +20,14 @@ public class Person {
     @NotBlank(message = "Name should have some value")
     @Size(min = 4,max = 6,message = "Your name should be min 4 length and max 6")
     private String name;
+
+    @NotBlank(message = "password is required")
+    @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s])\\S{8,}$",
+    message = "Invalid Password: contains atleast one lowerCase,UpperCase,Special Character, 8+ size ")
+    private String password;
+
+    private Instant createdAt;
+    private Instant updatedAt;
+
+    private Boolean isDeleted;
 }
